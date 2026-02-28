@@ -9,7 +9,9 @@ from app.core.dependencies import require_admin
 router = APIRouter()
 
 
-
+# -----------------------------
+# Create student
+# -----------------------------
 @router.post("/", response_model=StudentOut)
 def create_student(
     student: StudentCreate,
@@ -27,7 +29,18 @@ def create_student(
             detail="Class does not exist"
         )
 
-    # ✅ Step 2: Create student
+    # ✅ Step 2: Check if student already exists
+    existing_student = db.query(models.Student).filter(
+        models.Student.full_name == student.full_name
+    ).first()
+
+    if existing_student:
+        raise HTTPException(
+            status_code=400,
+            detail="Student with this name already exists"
+        )
+
+    # ✅ Step 3: Create student
     db_student = models.Student(
         full_name=student.full_name,
         class_id=student.class_id
@@ -40,13 +53,16 @@ def create_student(
     return db_student
 
 
-@router.get("/{student_id}", response_model=StudentOut)
-def get_student(
-    student_id: int,
+# -----------------------------
+# Get student by full_name
+# -----------------------------
+@router.get("/{full_name}", response_model=StudentOut)
+def get_student_by_name(
+    full_name: str,
     db: Session = Depends(get_db)
 ):
     student = db.query(models.Student).filter(
-        models.Student.id == student_id
+        models.Student.full_name == full_name
     ).first()
 
     if not student:

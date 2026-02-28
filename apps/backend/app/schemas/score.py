@@ -1,34 +1,28 @@
 from typing import Annotated
 from pydantic import BaseModel, Field, ConfigDict
 
-
-
-
+# -----------------------------
+# Base schema for score input
+# -----------------------------
 class ScoreBase(BaseModel):
-    student_id: int
-    subject_id: int
     term: str
     ca1: Annotated[int, Field(ge=0, le=15)]
     ca2: Annotated[int, Field(ge=0, le=15)]
     exam: Annotated[int, Field(ge=0, le=70)]
 
-
+# -----------------------------
+# Schema for creating a score by student name
+# -----------------------------
 class ScoreCreate(ScoreBase):
-    pass
+    student_name: str  # <-- replaces student_id
+    subject_name: str  # optional, keep if you need subject info
+    class_name: str    # optional, if needed
 
-
-class ScoreCreateByName(BaseModel):
-    student_name: str
-    class_name: str
-    subject_name: str
-    term: str
-    ca1: Annotated[int, Field(ge=0, le=15)]
-    ca2: Annotated[int, Field(ge=0, le=15)]
-    exam: Annotated[int, Field(ge=0, le=70)]
-
-
+# -----------------------------
+# Schema for returning score
+# -----------------------------
 class ScoreOut(ScoreBase):
     id: int
-    total: int
+    total: int  # sum of ca1 + ca2 + exam
 
     model_config = ConfigDict(from_attributes=True)
