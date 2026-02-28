@@ -55,4 +55,5 @@ http://localhost:8000/docs
 
 ## 📌 Author
 
-Ifeoluwa Odunola – Backend API Engineer
+Odunola Ifeoluwa
+– Backend API Engineer
