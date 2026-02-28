@@ -18,7 +18,7 @@ A secure backend API built with FastAPI for managing school academic results wit
 - SQLAlchemy
 - Alembic
 - Docker
-- JWT Authentication
+- JWT Authentication and Authorisation
 
 ## 📂 Project Structure
 
